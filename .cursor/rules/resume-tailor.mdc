@@ -1,0 +1,12 @@
+---
+description: Resume onboarding and job-description tailoring workflow using master.yaml and template.typ
+alwaysApply: true
+---
+
+Follow the full instructions in `GEMINI.md` for both first-time onboarding and job-description tailoring.
+
+Summary:
+- Schema reference: `master.example.yaml` (personal file is `master.yaml`, gitignored).
+- Tailored output: `out/<company>_<role>.yaml` containing only `basics`, optional `section_titles`, optional `layout`, `education`, `skills`, `experience`, and optional `projects` (omit `tailoring_bank`).
+- Match job description keywords honestly: front-load exact terms, pair acronyms with spelled-out phrases, keep concise bullets (~200 chars), never invent metrics/tools/dates, and keep output strictly 1 page.
+- If `typst` is installed, run `typst compile template.typ out/<company>_<role>.pdf --input data=out/<company>_<role>.yaml`. Otherwise tell the user to import the YAML in the browser web app to download their 1-page PDF.

@@ -1,0 +1,279 @@
+/* Authentic US-Letter Resume Sheet (synced visually with template.typ) */
+.resume-scale-box {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.resume-print-root {
+  transform-origin: top left;
+}
+
+.resume-sheet {
+  --resume-font-size: 10.2pt;
+  --resume-margin-x: 0.55in;
+  --resume-margin-y: 0.45in;
+
+  position: relative;
+  width: 8.5in;
+  min-height: 11in;
+  padding: var(--resume-margin-y) var(--resume-margin-x);
+  background: #FFFFFF;
+  color: #000000;
+  font-family: var(--font-resume);
+  font-size: var(--resume-font-size);
+  line-height: 1.24;
+  box-shadow: var(--shadow-paper);
+  border-radius: 2px;
+  overflow: visible;
+}
+
+/* Red dashed boundary line shown on screen when content exceeds 1 US-Letter page */
+.resume-page-boundary {
+  position: absolute;
+  top: 11in;
+  left: 0;
+  right: 0;
+  border-top: 2px dashed var(--status-overflow);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.resume-page-boundary-label {
+  position: absolute;
+  top: -19px;
+  right: 12px;
+  padding: 1px 7px;
+  border-radius: 3px;
+  background: var(--status-overflow);
+  color: #FFFFFF;
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* Header */
+.r-header {
+  text-align: center;
+  margin-bottom: 3pt;
+}
+
+.r-name {
+  margin: 0;
+  font-size: calc(var(--resume-font-size) + 7.5pt);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: 0.005em;
+  color: #000000;
+}
+
+.r-contact {
+  margin-top: 2pt;
+  font-size: max(calc(var(--resume-font-size) - 0.5pt), 8pt);
+  line-height: 1.2;
+  color: #000000;
+}
+
+.r-contact a {
+  color: #000000;
+  text-decoration: none;
+}
+
+.r-contact a.r-link-underlined {
+  text-decoration: underline;
+  text-underline-offset: 1.5px;
+  text-decoration-thickness: 0.6pt;
+}
+
+.r-sep {
+  margin: 0 3.5pt;
+}
+
+/* Section Heading */
+.r-section {
+  margin-top: 8.5pt;
+}
+
+.r-section-title {
+  margin: 0 0 2.5pt;
+  padding-bottom: 1pt;
+  font-size: calc(var(--resume-font-size) + 0.5pt);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  border-bottom: 0.6pt solid #000000;
+  color: #000000;
+}
+
+/* Entry rows */
+.r-entry {
+  margin-bottom: 4.5pt;
+}
+
+.r-entry:last-child {
+  margin-bottom: 0;
+}
+
+.r-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12pt;
+}
+
+.r-org {
+  font-weight: 700;
+}
+
+.r-date {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.r-role-row {
+  font-style: italic;
+}
+
+.r-gpa {
+  margin-top: 0.5pt;
+}
+
+.r-proj-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12pt;
+}
+
+/* Lists matching Typst bullet hierarchy */
+.r-list {
+  margin: 2pt 0 0;
+  padding-left: 14pt;
+  list-style: none;
+}
+
+.r-list > li {
+  position: relative;
+  margin-bottom: 1.8pt;
+}
+
+.r-list > li:last-child {
+  margin-bottom: 0;
+}
+
+.r-list > li::before {
+  content: '•';
+  position: absolute;
+  left: -9.5pt;
+  top: 0;
+  font-weight: 700;
+}
+
+.r-sublist {
+  margin: 1.5pt 0 2pt;
+  padding-left: 13pt;
+  list-style: none;
+}
+
+.r-sublist > li {
+  position: relative;
+  margin-bottom: 1.5pt;
+}
+
+.r-sublist > li:last-child {
+  margin-bottom: 0;
+}
+
+.r-sublist > li::before {
+  content: '‣';
+  position: absolute;
+  left: -9.5pt;
+  top: 0;
+}
+
+.r-subproject-name {
+  font-weight: 700;
+}
+
+.r-skill-list {
+  margin: 2pt 0 0;
+  padding-left: 14pt;
+  list-style: none;
+}
+
+.r-skill-list > li {
+  position: relative;
+  margin-bottom: 1.5pt;
+}
+
+.r-skill-list > li:last-child {
+  margin-bottom: 0;
+}
+
+.r-skill-list > li::before {
+  content: '•';
+  position: absolute;
+  left: -9.5pt;
+  top: 0;
+  font-weight: 700;
+}
+
+/* Clean, ATS-friendly 1-page PDF Print Mode */
+@page {
+  size: letter;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body,
+  #root,
+  .app-shell,
+  .workspace,
+  .preview-pane,
+  .preview-stage {
+    display: block !important;
+    width: 8.5in !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+  }
+
+  .topbar,
+  .mobile-view-bar,
+  .left-column,
+  .left-pane,
+  .pane-footer,
+  .preview-toolbar,
+  .preview-tip,
+  .resume-page-boundary,
+  .global-drop-overlay,
+  .toast-container {
+    display: none !important;
+  }
+
+  .resume-scale-box {
+    width: 8.5in !important;
+    height: auto !important;
+    margin: 0 !important;
+  }
+
+  .resume-print-root {
+    transform: none !important;
+    width: 8.5in !important;
+  }
+
+  .resume-sheet {
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    width: 8.5in !important;
+    min-height: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

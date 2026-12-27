@@ -1,0 +1,48 @@
+:root {
+  /* Palette: Warm editorial stone & spruce ink */
+  --bg-canvas: #F3F1EC;
+  --bg-canvas-subtle: #EAE6DE;
+  --bg-surface: #FAF9F5;
+  --bg-card: #FFFFFF;
+  --bg-input: #FFFFFF;
+  --bg-muted: #EFECE6;
+
+  --border: #E3DED4;
+  --border-strong: #CEC7BA;
+  --border-focus: #1B4D45;
+
+  --ink-primary: #1C1B18;
+  --ink-secondary: #58554E;
+  --ink-muted: #848078;
+  --ink-inverse: #FAF9F5;
+
+  --accent: #1B4D45;
+  --accent-hover: #133933;
+  --accent-soft: #E9F2F0;
+  --accent-border: #C4D8D4;
+
+  --status-fit: #1E6B47;
+  --status-fit-soft: #E8F4EE;
+  --status-caution: #A6620C;
+  --status-caution-soft: #FBF2E4;
+  --status-overflow: #B5332A;
+  --status-overflow-soft: #FCECEB;
+
+  /* Typography */
+  --font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-resume: 'Crimson Pro', 'Libertinus Serif', 'Liberation Serif', Georgia, Cambria, serif;
+
+  /* Layout metrics */
+  --topbar-height: 60px;
+  --radius-sm: 6px;
+  --radius-md: 9px;
+  --radius-lg: 12px;
+
+  /* Subtle elevation */
+  --shadow-xs: 0 1px 2px rgba(28, 27, 24, 0.04);
+  --shadow-sm: 0 2px 8px rgba(28, 27, 24, 0.06), 0 1px 2px rgba(28, 27, 24, 0.04);
+  --shadow-paper: 0 12px 36px rgba(28, 27, 24, 0.11), 0 2px 8px rgba(28, 27, 24, 0.05);
+
+  --ease: 160ms cubic-bezier(0.2, 0, 0, 1);
+}

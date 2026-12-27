@@ -1,0 +1,11 @@
+# Personal resume data — keep this private and out of public forks
+master.yaml
+out/
+
+# Web app build artifacts
+web/node_modules/
+web/dist/
+
+# OS / tool noise
+.DS_Store
+*.log

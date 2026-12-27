@@ -1,0 +1,145 @@
+# =============================================================================
+# Resume Tailor — Example Master Resume (100% fictional placeholder data)
+# =============================================================================
+# Copy this file to `master.yaml` (which is gitignored for privacy) and fill
+# in your own details — OR import/export it visually in the browser web app!
+#
+# Compile directly with Typst:
+#   typst compile template.typ out/resume.pdf --input data=master.yaml
+# =============================================================================
+
+# Header contact details (leave any optional field empty "" to hide it)
+basics:
+  name: "Jordan Rivera"
+  location: "Austin, TX"
+  phone: "(555) 234-5678"
+  email: "jordan.rivera@example.com"
+  linkedin_label: "linkedin.com/in/jordan-rivera-demo"
+  linkedin_url: "https://www.linkedin.com/in/jordan-rivera-demo/"
+  github_label: "github.com/jordan-rivera-demo"
+  github_url: "https://github.com/jordan-rivera-demo"
+  website_label: ""
+  website_url: ""
+
+# Customize headings for your field (e.g., "Experience" vs "Engineering Experience")
+section_titles:
+  education: "Education"
+  skills: "Technical Skills"
+  experience: "Engineering Experience"
+  projects: "Projects"
+
+# Optional layout knobs used by both template.typ and the browser studio
+layout:
+  font_size_pt: 10.2
+  margin_x_in: 0.55
+  margin_y_in: 0.45
+
+# Education entries (most recent first)
+education:
+  - school: "State University"
+    degree: "Bachelor of Science, Mechanical Engineering"
+    date: "May 2027"
+    location: "Austin, TX"
+    gpa: "3.74/4.0"
+    bullets:
+      - "Honors: Dean's List (4 semesters), Engineering Merit Scholar"
+      - "Relevant Coursework: Thermodynamics, Fluid Mechanics, Mechanics of Solids, CAD Modeling, Dynamics, Control Systems, Heat Transfer, Circuits"
+
+# Default skills displayed on your base resume.
+# During AI tailoring, skills can be reordered and pulled from tailoring_bank.extra_skills.
+skills:
+  - category: "CAD & Design"
+    items: ["SolidWorks", "Autodesk Fusion 360", "AutoCAD", "Geometric Dimensioning & Tolerancing (GD&T)", "Design for Manufacturing (DFM)"]
+  - category: "Analysis & Testing"
+    items: ["Finite Element Analysis (FEA)", "Computational Fluid Dynamics (CFD)", "Root Cause Analysis", "Oscilloscope", "Multimeter"]
+  - category: "Programming & Tools"
+    items: ["Python", "MATLAB", "C++", "Git / GitHub", "Microsoft Excel"]
+  - category: "Manufacturing"
+    items: ["FDM 3D Printing", "CNC Mill (Basics)", "Rapid Prototyping", "Calipers & Micrometers"]
+
+# Experience entries (support nested `subprojects`, flat `bullets`, or both)
+experience:
+  - org: "Clean Energy Systems Lab"
+    role: "Undergraduate Research Assistant"
+    date: "Jan 2025 – Present"
+    location: "Austin, TX"
+    subprojects:
+      - name: "Solar Thermal Collector Test Rig"
+        bullets:
+          - "Modeled a modular aluminum mounting frame and manifold assembly in SolidWorks using Design for Manufacturing (DFM) practices."
+          - "Executed Finite Element Analysis (FEA) thermal-structural checks to validate bracket stiffness under wind and thermal loads."
+          - "Instrumented thermocouple and flow-sensor arrays, logging test data in Python to compare experimental and theoretical efficiency."
+      - name: "Automated Louver Actuator"
+        bullets:
+          - "Prototyped lightweight gears and weather-resistant housings via FDM 3D printing (PETG, ABS) to cut assembly time during bench testing."
+          - "Wrote Arduino C++ control loops driving stepper motors based on real-time irradiance sensor feedback."
+    bullets:
+      - "Mentored two incoming undergraduate assistants on SolidWorks best practices, shop safety, and lab data documentation."
+
+  - org: "Campus Bike Co-op"
+    role: "Shop Technician"
+    date: "Jun 2024 – Dec 2024"
+    location: "Austin, TX"
+    bullets:
+      - "Diagnosed and repaired 15+ bicycles per week, performing torque checks, bearing rebuilds, and drivetrain calibration."
+      - "Tracked spare-parts inventory in Excel and introduced standardized intake checklists to reduce repeat service issues."
+
+# Optional projects section (leave as [] to hide)
+projects:
+  - name: "Compact Wind Tunnel Smoke Rake"
+    tech: "SolidWorks, CFD, 3D Printing"
+    date: "Fall 2025"
+    bullets:
+      - "Designed a laminar-flow airfoil fairing and smoke-delivery manifold to visualize boundary-layer separation during lab demos."
+      - "Verified pressure drop with Computational Fluid Dynamics (CFD) before fabricating modular nozzle tips in PLA."
+
+# ---------------------------------------------------------------------------
+# TAILORING BANK — Ignored by template.typ when rendering the PDF.
+# Keep all extra verified skills, alternate bullet angles, coursework, and
+# spare projects here so an AI assistant can pull the best fit per job!
+# ---------------------------------------------------------------------------
+tailoring_bank:
+  extra_skills:
+    cad: ["SolidWorks", "Autodesk Fusion 360", "AutoCAD", "Geometric Dimensioning & Tolerancing (GD&T)", "Tolerance Stack-Up", "Design for Manufacturing (DFM)", "Design for Assembly (DFA)", "Technical Drawings"]
+    analysis: ["Finite Element Analysis (FEA)", "Computational Fluid Dynamics (CFD)", "Thermodynamics", "Heat Transfer", "Statics & Dynamics", "Root Cause Analysis", "Design of Experiments (DOE)"]
+    electronics: ["Arduino", "Data Acquisition (DAQ)", "Thermocouples", "Oscilloscope", "Multimeter", "Soldering", "Basic Schematic Capture"]
+    programming: ["Python", "MATLAB", "Simulink", "C++", "Git / GitHub", "NumPy", "Matplotlib", "Microsoft Excel (Pivot Tables, Macros)", "LaTeX"]
+    manufacturing: ["FDM 3D Printing (PLA, PETG, ABS)", "Rapid Prototyping", "CNC Mill (Basics)", "Lathe & Drill Press", "Calipers & Micrometers", "Technical Documentation", "Cross-Functional Collaboration"]
+
+  bullet_variants:
+    solar_thermal_rig:
+      mechanical_focus:
+        - "Engineered a modular aluminum test-rig frame and fluid manifold in SolidWorks, applying Geometric Dimensioning & Tolerancing (GD&T) for bolt-pattern alignment."
+        - "Performed Finite Element Analysis (FEA) in SolidWorks Simulation to confirm safety factors across operating thermal gradients."
+      test_data_focus:
+        - "Commissioned multi-channel thermocouple and flow-meter data acquisition (DAQ), automating efficiency curves in Python (NumPy, Matplotlib)."
+        - "Standardized calibration checklists and lab documentation to improve repeatability across weekly test campaigns."
+    louver_actuator:
+      mechatronics_focus:
+        - "Integrated stepper-motor drivers, limit switches, and irradiance sensors in C++ (Arduino) for closed-loop louver positioning."
+        - "Iterated PETG and ABS 3D-printed gear housings to optimize clearance, weather durability, and tool-free servicing."
+
+  relevant_coursework:
+    completed:
+      - "Thermodynamics"
+      - "Fluid Mechanics"
+      - "Mechanics of Solids"
+      - "CAD Modeling"
+      - "Dynamics"
+      - "Statics"
+      - "Control Systems"
+      - "Electrical Circuits"
+      - "Engineering Materials"
+      - "Differential Equations"
+    in_progress:
+      - "Heat Transfer"
+      - "Mechanical Design"
+      - "Experimental Methods Lab"
+
+  optional_projects:
+    - name: "Autonomous Line-Following Rover"
+      tech: "C++, Arduino, Python, CAD"
+      date: "Spring 2025"
+      bullets:
+        - "Designed a laser-cut acrylic chassis and 3D-printed sensor mounts housing infrared reflectance arrays and dual DC motors."
+        - "Tuned proportional-derivative (PD) steering control in C++ and logged lap times in Python to cut track completion error."
